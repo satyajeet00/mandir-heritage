@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { BookOpen, Menu, X } from "lucide-react";
 import mandirContent from "@/data/mandirContent.json";
+import { getNavLabels } from "@/utils/navLabels";
 
 import type { Language } from "@/utils/useLanguage";
 export type { Language };
@@ -45,32 +46,7 @@ export default function Header({
     }`;
 
   const navLabels = {
-    history:
-      currentLang === "mr"
-        ? mandirContent.i18n.mr.navHeritage
-        : mandirContent.i18n.en.navHeritage,
-    architecture:
-      currentLang === "mr"
-        ? mandirContent.i18n.mr.navArch
-        : mandirContent.i18n.en.navArch,
-    gallery: mandirContent.ui.visualGallery[currentLang],
-    darshan:
-      currentLang === "mr"
-        ? mandirContent.i18n.mr.navDarshan
-        : mandirContent.i18n.en.navDarshan,
-    utsavs:
-      currentLang === "mr"
-        ? mandirContent.i18n.mr.navUtsav
-        : mandirContent.i18n.en.navUtsav,
-    visit:
-      currentLang === "mr"
-        ? mandirContent.i18n.mr.navVisit
-        : mandirContent.i18n.en.navVisit,
-    dengi: mandirContent.ui.donationSeva[currentLang],
-    btnAarti:
-      currentLang === "mr"
-        ? mandirContent.i18n.mr.btnAarti
-        : mandirContent.i18n.en.btnAarti,
+    ...getNavLabels(currentLang),
     noticeBadge: mandirContent.ui.notice[currentLang],
   };
 

@@ -1115,6 +1115,18 @@
     "seeAllSpots": {
       "mr": "सर्व ६ स्थाने पहा",
       "en": "See all 6"
+    },
+    "footerDarshanTitle": {
+      "mr": "दर्शन वेळ",
+      "en": "Darshan timings"
+    },
+    "footerLinksTitle": {
+      "mr": "उपयुक्त दुवे",
+      "en": "Quick links"
+    },
+    "backToTop": {
+      "mr": "वर जा",
+      "en": "Back to top"
     }
   }
 }

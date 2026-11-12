@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import QuickAccess from "@/components/QuickAccess";
+import Footer from "@/components/Footer";
 import History from "@/components/History";
 import Architecture from "@/components/Architecture";
 import DrishyaGallery from "@/components/DrishyaGallery";
@@ -21,7 +22,7 @@ export default function Home() {
   const [currentLang, setCurrentLang] = useLanguage();
   const [aartiModalOpen, setAartiModalOpen] = useState(false);
 
-  const { aartiCallout, footer, temple } = mandirContent;
+  const { aartiCallout } = mandirContent;
 
   return (
     <div className="min-h-screen flex flex-col bg-parchment text-maroon-950">
@@ -92,55 +93,7 @@ export default function Home() {
       </main>
 
       {/* Footer (Full Bilingual) */}
-      <footer className="bg-maroon-950 text-amber-100/80 border-t border-amber-900/40 py-12 px-4 sm:px-6">
-        <div className="max-w-7xl mx-auto space-y-8">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-            <div className="space-y-1.5">
-              <p className="font-serif text-amber-300/90 text-sm">
-                {footer.blessing[currentLang]}
-              </p>
-              <div className="flex items-center justify-center md:justify-start gap-2 text-amber-100 font-serif font-bold text-lg">
-                <span>ॐ</span>
-                <span>{temple.name[currentLang]}</span>
-              </div>
-              <p className="text-amber-200/75 text-sm font-semibold">
-                {temple.subName[currentLang]} • {temple.trustTag[currentLang]}
-              </p>
-              <p className="text-amber-200/75 text-sm">
-                {temple.address[currentLang]}
-              </p>
-            </div>
-
-            <nav className="flex flex-wrap items-center justify-center gap-6 text-sm text-amber-300/80">
-              <a href="#darshan" className="inline-flex items-center min-h-11 hover:text-white transition">
-                {footer.navLinks[currentLang].darshan}
-              </a>
-              <a href="#history" className="inline-flex items-center min-h-11 hover:text-white transition">
-                {footer.navLinks[currentLang].history}
-              </a>
-              <a href="#architecture" className="inline-flex items-center min-h-11 hover:text-white transition">
-                {footer.navLinks[currentLang].architecture}
-              </a>
-              <a href="#gallery" className="inline-flex items-center min-h-11 hover:text-white transition">
-                {footer.navLinks[currentLang].gallery}
-              </a>
-              <a href="#dengi" className="inline-flex items-center min-h-11 hover:text-white transition">
-                {mandirContent.ui.donationSeva[currentLang]}
-              </a>
-              <a href="#utsavs" className="inline-flex items-center min-h-11 hover:text-white transition">
-                {footer.navLinks[currentLang].utsavs}
-              </a>
-            </nav>
-          </div>
-
-          <div className="pt-6 border-t border-amber-900/40 flex flex-wrap items-center justify-between gap-4 text-sm text-amber-200/75">
-            <p>{footer.copyright[currentLang]}</p>
-            <p>
-              {mandirContent.ui.pratiayodhyaShriKshetraRam[currentLang]}
-            </p>
-          </div>
-        </div>
-      </footer>
+      <Footer currentLang={currentLang} onOpenAarti={() => setAartiModalOpen(true)} />
 
       {/* Digital Aarti Sangrah Modal */}
       <AartiModal
