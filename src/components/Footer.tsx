@@ -4,6 +4,7 @@ import React from "react";
 import { MapPin, Phone, ArrowUp } from "lucide-react";
 import mandirContent from "@/data/mandirContent.json";
 import { NAV_ORDER, getNavLabels } from "@/utils/navLabels";
+import { isRealPhone } from "@/utils/phone";
 import type { Language } from "./Header";
 
 interface FooterProps {
@@ -31,7 +32,7 @@ export default function Footer({ currentLang, onOpenAarti }: FooterProps) {
   const { footer, temple, hero, visitorGuide, dengi, ui } = mandirContent;
   const labels = getNavLabels(currentLang);
   // hide the phone row while it is still the all-zero dummy number
-  const hasPhone = /[1-9]/.test(temple.phone.replace(/^\+91/, ""));
+  const hasPhone = isRealPhone(temple.phone);
 
   const scrollToTop = () => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

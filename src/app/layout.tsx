@@ -7,6 +7,7 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "@/data/site";
+import { isRealPhone } from "@/utils/phone";
 import mandirContent from "@/data/mandirContent.json";
 
 const notoSerif = Noto_Serif({
@@ -73,7 +74,7 @@ const jsonLd = {
   url: SITE_URL,
   image: `${SITE_URL}/opengraph-image.jpg`,
   // omit while the phone is still the all-zero dummy number
-  ...(/[1-9]/.test(mandirContent.temple.phone.replace(/^\+91/, ""))
+  ...(isRealPhone(mandirContent.temple.phone)
     ? { telephone: mandirContent.temple.phone }
     : {}),
   address: {

@@ -3,6 +3,10 @@
 import React, { useSyncExternalStore } from "react";
 import {
   Calendar,
+  CalendarDays,
+  MessageCircle,
+  ParkingCircle,
+  Route,
   Clock,
   MapPin,
   ShieldAlert,
@@ -12,11 +16,15 @@ import {
 import mandirContent from "@/data/mandirContent.json";
 import type { Language } from "./Header";
 import Badge from "./Badge";
+import { isRealPhone } from "@/utils/phone";
 
 const subscribeNoop = () => () => {};
 // Today's date as YYYY-MM-DD in the visitor's timezone; null while server-rendering
 const getToday = () => new Date().toLocaleDateString("en-CA");
 const isIsoDate = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s);
+
+// Icons for the route card, in the order of visitorGuide.plan (how to reach, parking, best time)
+const PLAN_ICONS = [Route, ParkingCircle, CalendarDays];
 
 interface UtsavsProps {
   currentLang?: Language;
@@ -123,23 +131,33 @@ export default function Utsavs({ currentLang = "mr" }: UtsavsProps) {
             <h3 className="font-serif font-bold text-maroon-900 text-base">
               {visitorGuide.planTitle[currentLang]}
             </h3>
-            <dl className="space-y-2.5 text-base text-gray-700 leading-relaxed">
-              {visitorGuide.plan[currentLang].map((item) => (
-                <div key={item.label}>
-                  <dt className="font-semibold text-maroon-900">{item.label}</dt>
-                  <dd>{item.text}</dd>
-                </div>
-              ))}
-            </dl>
-            <a
-              href={`tel:${temple.phone.replace(/\s/g, "")}`}
-              className="inline-flex items-center gap-2 min-h-11 text-sm font-semibold text-saffron-700 hover:text-saffron-800"
-            >
-              <Phone className="w-4 h-4" />
-              <span>
-                {visitorGuide.callLabel[currentLang]}: {temple.phone}
-              </span>
-            </a>
+            <ul className="rounded-xl bg-amber-50/80 border border-amber-900/10 p-4 space-y-4 text-base text-gray-700 leading-relaxed">
+              {visitorGuide.plan[currentLang].map((item, idx) => {
+                const PlanIcon = PLAN_ICONS[idx] ?? Route;
+                return (
+                  <li key={item.label} className="flex items-start gap-3">
+                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-saffron-100 text-saffron-700">
+                      <PlanIcon className="w-5 h-5" />
+                    </span>
+                    <div>
+                      <p className="font-semibold text-maroon-900">{item.label}</p>
+                      <p>{item.text}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+            {isRealPhone(temple.phone) && (
+              <a
+                href={`tel:${temple.phone.replace(/\s/g, "")}`}
+                className="inline-flex items-center gap-2 min-h-11 text-sm font-semibold text-saffron-700 hover:text-saffron-800"
+              >
+                <Phone className="w-4 h-4" />
+                <span>
+                  {visitorGuide.callLabel[currentLang]}: {temple.phone}
+                </span>
+              </a>
+            )}
           </div>
 
           {/* Heritage Conservation Rules */}
@@ -168,6 +186,17 @@ export default function Utsavs({ currentLang = "mr" }: UtsavsProps) {
               <MapPin className="w-4 h-4" />
               <span>{visitorGuide.mapsBtn[currentLang]}</span>
               <ExternalLink className="w-3.5 h-3.5 opacity-80" />
+            </a>
+            <a
+              href={`https://wa.me/?text=${encodeURIComponent(
+                `${temple.name[currentLang]}\n${temple.googleMapsUrl}`
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 w-full text-center min-h-11 py-2.5 rounded-xl border-2 border-emerald-700 text-emerald-800 hover:bg-emerald-50 font-semibold text-sm transition flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>{mandirContent.ui.shareLocationWhatsApp[currentLang]}</span>
             </a>
           </div>
         </div>

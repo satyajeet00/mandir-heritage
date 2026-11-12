@@ -1142,6 +1142,10 @@
     "nextUtsav": {
       "mr": "पुढील उत्सव",
       "en": "Next"
+    },
+    "shareLocationWhatsApp": {
+      "mr": "WhatsApp वर पत्ता पाठवा",
+      "en": "Share location on WhatsApp"
     }
   }
 }
