@@ -54,3 +54,9 @@ The repo currently holds **dummy** donation, contact and visit data so the desig
 ```
 - **Hero photo:** replace `public/images/drone-shot-pravara.jpg` (or change `hero.posterSrc`), then run
   `node scripts/make-og.mjs` to refresh the share image.
+
+## Festival dates (yearly)
+
+Each festival in `utsavs.list` has an optional `nextDate` (`"YYYY-MM-DD"`, Gregorian). Fill it in when the
+year's date is known: the soonest date on or after today gets a "पुढील उत्सव / Next" badge, and the date is
+shown on the card in the visitor's language. Leave it empty (or let it pass) and nothing extra is shown.

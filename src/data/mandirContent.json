@@ -524,7 +524,8 @@
         "desc": {
           "mr": "सद्‌गुरू बाबांच्या परंपरेनुसार राममाळावर मोठा हरिनाम सप्ताह आणि परिसरातील आदिवासी व भाविकांसाठी लाडू व प्रसादाचे वाटप.",
           "en": "Grand unbroken Harinam Saptah in the revered lineage of Sadguru Baba, featuring massive distribution of sacred laddu mahaprasad and meals to local and tribal pilgrims."
-        }
+        },
+        "nextDate": ""
       },
       {
         "id": 2,
@@ -547,7 +548,8 @@
         "desc": {
           "mr": "प्रवरेकाठी असलेल्या शिरविरहित साधू महाराजांच्या मंदिरात पुरणपोळीचा नैवेद्य दाखवून साजरी होणारी ऐतिहासिक यात्रा.",
           "en": "Historic commemorative pilgrimage along the Pravara banks honoring the martyred ascetic with traditional Puran Poli naivedya offerings."
-        }
+        },
+        "nextDate": ""
       },
       {
         "id": 3,
@@ -570,7 +572,8 @@
         "desc": {
           "mr": "ज्या दिवशी बाबांनी पांडुरंगाच्या चरणी देह ठेवला, त्या दिवशी आश्रमात ज्ञानेश्वरी पारायण, भजन आणि महाप्रसादाचे आयोजन.",
           "en": "The sacred anniversary of Baba's departure to Lord Panduranga's feet, observed with continuous Dnyaneshwari parayan, devotional kirtans, and community feast."
-        }
+        },
+        "nextDate": ""
       }
     ]
   },
@@ -1135,6 +1138,10 @@
     "linkCopied": {
       "mr": "दुवा कॉपी झाला",
       "en": "Link copied"
+    },
+    "nextUtsav": {
+      "mr": "पुढील उत्सव",
+      "en": "Next"
     }
   }
 }

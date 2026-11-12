@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useSyncExternalStore } from "react";
 import {
   Calendar,
   Clock,
@@ -13,12 +13,32 @@ import mandirContent from "@/data/mandirContent.json";
 import type { Language } from "./Header";
 import Badge from "./Badge";
 
+const subscribeNoop = () => () => {};
+// Today's date as YYYY-MM-DD in the visitor's timezone; null while server-rendering
+const getToday = () => new Date().toLocaleDateString("en-CA");
+const isIsoDate = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s);
+
 interface UtsavsProps {
   currentLang?: Language;
 }
 
 export default function Utsavs({ currentLang = "mr" }: UtsavsProps) {
   const { utsavs, visitorGuide, temple } = mandirContent;
+
+  // Soonest festival with a filled-in Gregorian date on or after today gets the "Next" badge
+  const today = useSyncExternalStore(subscribeNoop, getToday, () => null);
+  const upcoming = today
+    ? utsavs.list.filter((f) => isIsoDate(f.nextDate) && f.nextDate >= today)
+    : [];
+  const nextId = upcoming.length
+    ? upcoming.reduce((a, b) => (a.nextDate <= b.nextDate ? a : b)).id
+    : null;
+  const formatDate = (iso: string) =>
+    new Date(`${iso}T00:00:00`).toLocaleDateString(currentLang === "mr" ? "mr-IN" : "en-IN", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
 
   return (
     <section id="utsavs" className="print:hidden scroll-mt-24 py-16 bg-amber-50/70 border-t border-amber-900/10">
@@ -35,15 +55,23 @@ export default function Utsavs({ currentLang = "mr" }: UtsavsProps) {
           </div>
 
           <div className="space-y-4 pt-1">
-            {utsavs.list.map((festival) => (
+            {utsavs.list.map((festival) => {
+              const isNext = festival.id === nextId;
+              const hasDate = upcoming.some((f) => f.id === festival.id);
+              return (
               <div
                 key={festival.id}
-                className="bg-white rounded-2xl p-5 sm:p-6 border border-amber-900/15 shadow-sm space-y-2 hover:border-amber-400 transition"
+                className={`bg-white rounded-2xl p-5 sm:p-6 border shadow-sm space-y-2 hover:border-amber-400 transition ${
+                  isNext ? "border-saffron-600 ring-4 ring-amber-500/10" : "border-amber-900/15"
+                }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <Badge tone="light">
-                    {festival.tag[currentLang]}
-                  </Badge>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {isNext && <Badge tone="solid">{mandirContent.ui.nextUtsav[currentLang]}</Badge>}
+                    <Badge tone="light">
+                      {festival.tag[currentLang]}
+                    </Badge>
+                  </div>
                   <div className="flex items-center gap-3 text-sm font-semibold text-maroon-900">
                     <span className="flex items-center gap-1 text-gray-700">
                       <Calendar className="w-3.5 h-3.5 text-saffron-600" />
@@ -56,14 +84,20 @@ export default function Utsavs({ currentLang = "mr" }: UtsavsProps) {
                   </div>
                 </div>
 
-                <h4 className="font-serif font-bold text-maroon-900 text-lg sm:text-xl">
+                <h3 className="font-serif font-bold text-maroon-900 text-lg sm:text-xl">
                   {festival.title[currentLang]}
-                </h4>
+                </h3>
+                {hasDate && (
+                  <p className="text-base font-semibold text-saffron-700">
+                    {formatDate(festival.nextDate)}
+                  </p>
+                )}
                 <p className="text-base text-gray-600 leading-relaxed">
                   {festival.desc[currentLang]}
                 </p>
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 
