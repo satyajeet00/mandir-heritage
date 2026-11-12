@@ -49,7 +49,7 @@ export default function Utsavs({ currentLang = "mr" }: UtsavsProps) {
     });
 
   return (
-    <section id="utsavs" className="print:hidden scroll-mt-24 py-16 bg-amber-50/70 border-t border-amber-900/10">
+    <section id="utsavs" className="print:hidden scroll-mt-24 py-16 lg:py-24 bg-amber-50/70 gold-rule">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-start">
         {/* Left Column: Upcoming Festivals (Utsavs List) */}
         <div className="lg:col-span-7 space-y-4">
@@ -57,7 +57,7 @@ export default function Utsavs({ currentLang = "mr" }: UtsavsProps) {
             <Badge tone="light">
               {utsavs.badge[currentLang]}
             </Badge>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-maroon-900 mt-2.5">
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-maroon-900 mt-3.5">
               {utsavs.heading[currentLang]}
             </h2>
           </div>

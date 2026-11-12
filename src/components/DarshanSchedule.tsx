@@ -49,7 +49,7 @@ export default function DarshanSchedule({
   };
 
   return (
-    <section id="darshan" className="scroll-mt-24 py-16 max-w-7xl mx-auto px-4 sm:px-6">
+    <section id="darshan" className="scroll-mt-24 py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6">
       <p className="hidden print:block font-serif text-xl font-bold text-maroon-900 mb-4">
         {temple.name[currentLang]}
       </p>

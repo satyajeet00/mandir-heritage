@@ -17,7 +17,7 @@ export default function Architecture({
   const [showAll, setShowAll] = useState(false);
 
   return (
-    <section id="architecture" className="print:hidden scroll-mt-24 py-16 bg-maroon-950 text-amber-50">
+    <section id="architecture" className="print:hidden scroll-mt-24 py-16 lg:py-24 bg-maroon-950 text-amber-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <SectionHeader
           align="left"

@@ -104,3 +104,14 @@ body {
   }
   [role="dialog"] .overflow-y-auto { overflow: visible !important; }
 }
+
+/* Finishing touches, all CSS (no image downloads) */
+.paper-texture {
+  background-image: radial-gradient(rgba(74, 13, 13, 0.035) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.gold-rule {
+  border-top: 1px solid;
+  border-image: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.6), transparent) 1;
+}
+@media print { .paper-texture { background-image: none; } }

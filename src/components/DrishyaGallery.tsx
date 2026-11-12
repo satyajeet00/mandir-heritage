@@ -247,7 +247,7 @@ export default function DrishyaGallery({
   ];
 
   return (
-    <section id="gallery" className="print:hidden scroll-mt-24 py-16 bg-parchment/60 border-t border-amber-900/15">
+    <section id="gallery" className="print:hidden scroll-mt-24 py-16 lg:py-24 bg-parchment/60 gold-rule">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
         {/* Section Header & Category Filters */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -255,7 +255,7 @@ export default function DrishyaGallery({
             <Badge tone="light">
               {mandirContent.ui.sacredVisualArchive[currentLang]}
             </Badge>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-maroon-900 mt-2">
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-maroon-900 mt-3.5">
               {mandirContent.ui.ramMalAshramSacred[currentLang]}
             </h2>
             <p className="text-base sm:text-base text-gray-700 max-w-2xl leading-relaxed">

@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import QuickAccess from "@/components/QuickAccess";
 import Footer from "@/components/Footer";
+import SectionDivider from "@/components/SectionDivider";
 import History from "@/components/History";
 import Architecture from "@/components/Architecture";
 import DrishyaGallery from "@/components/DrishyaGallery";
@@ -25,7 +26,7 @@ export default function Home() {
   const { aartiCallout } = mandirContent;
 
   return (
-    <div className="min-h-screen flex flex-col bg-parchment text-maroon-950">
+    <div className="paper-texture min-h-screen flex flex-col bg-parchment text-maroon-950">
       {/* 1. Header (Panchang Ticker, Bell Chime & Pure Bilingual Switcher) */}
       <Header
         currentLang={currentLang}
@@ -43,6 +44,8 @@ export default function Home() {
         {/* 3. Darshan Schedule (Morning, Midday & Evening Aarti Ledger) */}
         <DarshanSchedule currentLang={currentLang} />
 
+        <SectionDivider />
+
         {/* 4. History (Bilingual Sthala Purana and Stone Timeline) */}
         <History currentLang={currentLang} />
 
@@ -53,7 +56,7 @@ export default function Home() {
         <DrishyaGallery currentLang={currentLang} />
 
         {/* Digital Aarti Callout Banner (Full Bilingual) */}
-        <section id="aarti-sangrah" className="print:hidden scroll-mt-24 py-12 max-w-7xl mx-auto px-4 sm:px-6">
+        <section id="aarti-sangrah" className="print:hidden scroll-mt-24 py-12 lg:py-16 max-w-7xl mx-auto px-4 sm:px-6">
           <div className="bg-gradient-to-r from-maroon-900 via-maroon-800 to-maroon-950 rounded-3xl p-6 sm:p-10 text-white border border-amber-500/30 shadow-xl grid lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-3">
               <span className="text-xs font-bold uppercase tracking-widest text-amber-300">
