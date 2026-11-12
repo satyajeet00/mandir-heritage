@@ -1,7 +1,7 @@
 "use client";
 
-import React from "react";
-import { Sunrise, Flame, Moon, LucideIcon } from "lucide-react";
+import React, { useState } from "react";
+import { Sunrise, Flame, Moon, Share2, LucideIcon } from "lucide-react";
 import mandirContent from "@/data/mandirContent.json";
 import type { Language } from "./Header";
 import SectionHeader from "./SectionHeader";
@@ -20,10 +20,39 @@ interface DarshanScheduleProps {
 export default function DarshanSchedule({
   currentLang = "mr",
 }: DarshanScheduleProps) {
-  const { darshan } = mandirContent;
+  const { darshan, temple, hero } = mandirContent;
+  const [copied, setCopied] = useState(false);
+
+  // Web Share API where available (phones); otherwise copy the link to the clipboard
+  const handleShare = async () => {
+    const url = `${window.location.origin}${window.location.pathname}?lang=${currentLang}#darshan`;
+    const data = {
+      title: temple.name[currentLang],
+      text: `${hero.deityCard.hours[currentLang]}\n${hero.nextAarti[currentLang]}`,
+      url,
+    };
+    try {
+      if (navigator.share) {
+        await navigator.share(data);
+        return;
+      }
+    } catch (e) {
+      if ((e as DOMException).name === "AbortError") return; // user closed the share sheet
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 3000);
+    } catch {
+      /* clipboard unavailable: nothing to do */
+    }
+  };
 
   return (
     <section id="darshan" className="scroll-mt-24 py-16 max-w-7xl mx-auto px-4 sm:px-6">
+      <p className="hidden print:block font-serif text-xl font-bold text-maroon-900 mb-4">
+        {temple.name[currentLang]}
+      </p>
       <SectionHeader
         badge={darshan.badge[currentLang]}
         title={darshan.heading[currentLang]}
@@ -40,7 +69,7 @@ export default function DarshanSchedule({
           return (
             <div
               key={idx}
-              className={`rounded-2xl p-6 sm:p-7 transition-all flex flex-col justify-between ${
+              className={`rounded-2xl p-6 sm:p-7 transition-all flex flex-col justify-between print:break-inside-avoid ${
                 isHighlight
                   ? "bg-gradient-to-b from-amber-50 to-white border-2 border-saffron-600 shadow-lg scale-102 ring-4 ring-amber-500/10"
                   : "bg-white border border-amber-900/15 shadow-sm hover:shadow-md"
@@ -77,6 +106,20 @@ export default function DarshanSchedule({
             </div>
           );
         })}
+      </div>
+
+      <div className="mt-8 flex flex-col items-center gap-2 print:hidden">
+        <button
+          type="button"
+          onClick={handleShare}
+          className="inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded-xl border-2 border-saffron-700 text-saffron-700 font-semibold text-base cursor-pointer hover:bg-saffron-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron-700 transition"
+        >
+          <Share2 className="w-5 h-5" />
+          <span>{mandirContent.ui.shareTimings[currentLang]}</span>
+        </button>
+        <span role="status" aria-live="polite" className="min-h-6 text-sm text-saffron-700 font-semibold">
+          {copied ? mandirContent.ui.linkCopied[currentLang] : ""}
+        </span>
       </div>
     </section>
   );

@@ -62,7 +62,7 @@ export default function DengiSeva({ currentLang = "mr" }: DengiSevaProps) {
   );
 
   return (
-    <section id="dengi" className="scroll-mt-24 py-16 bg-amber-50/60 border-t border-amber-900/10">
+    <section id="dengi" className="print:hidden scroll-mt-24 py-16 bg-amber-50/60 border-t border-amber-900/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
         {/* Section Header */}
         <div className="max-w-3xl space-y-3">

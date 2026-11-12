@@ -28,7 +28,7 @@ export default function QuickAccess({ currentLang, onOpenAarti }: QuickAccessPro
   return (
     <nav
       aria-label={mandirContent.ui.quickLinks[currentLang]}
-      className="max-w-7xl mx-auto px-4 sm:px-6 -mt-8 relative z-10"
+      className="print:hidden max-w-7xl mx-auto px-4 sm:px-6 -mt-8 relative z-10"
     >
       <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {tiles.map(({ href, label, Icon, onClick }) => (

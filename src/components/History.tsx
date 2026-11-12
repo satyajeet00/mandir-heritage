@@ -17,7 +17,7 @@ export default function History({ currentLang }: HistoryProps) {
   const restHidden = expanded ? "" : "hidden sm:block";
 
   return (
-    <section id="history" className="scroll-mt-24 py-16 max-w-7xl mx-auto px-4 sm:px-6">
+    <section id="history" className="print:hidden scroll-mt-24 py-16 max-w-7xl mx-auto px-4 sm:px-6">
       <SectionHeader
         badge={history.badge[currentLang]}
         title={history.heading[currentLang]}

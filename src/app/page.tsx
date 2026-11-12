@@ -53,7 +53,7 @@ export default function Home() {
         <DrishyaGallery currentLang={currentLang} />
 
         {/* Digital Aarti Callout Banner (Full Bilingual) */}
-        <section id="aarti-sangrah" className="scroll-mt-24 py-12 max-w-7xl mx-auto px-4 sm:px-6">
+        <section id="aarti-sangrah" className="print:hidden scroll-mt-24 py-12 max-w-7xl mx-auto px-4 sm:px-6">
           <div className="bg-gradient-to-r from-maroon-900 via-maroon-800 to-maroon-950 rounded-3xl p-6 sm:p-10 text-white border border-amber-500/30 shadow-xl grid lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-3">
               <span className="text-xs font-bold uppercase tracking-widest text-amber-300">

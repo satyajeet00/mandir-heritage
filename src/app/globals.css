@@ -77,3 +77,30 @@ body {
   :lang(en) .hero-stat-value { font-size: 1.0625rem; }
   :lang(en) .hero-stats { grid-template-columns: 1.05fr 0.85fr 1.3fr; gap: 0.75rem; }
 }
+
+/* Printing: the Darshan timings print on their own; with the aarti reader open, only the reader prints.
+   (The other sections carry print:hidden.) */
+@media print {
+  html { font-size: 100% !important; }
+  body { background: #fff !important; }
+  body:has([role="dialog"]) header,
+  body:has([role="dialog"]) main,
+  body:has([role="dialog"]) footer,
+  body:has([role="dialog"]) .site-notice { display: none !important; }
+  [role="dialog"] {
+    position: static !important;
+    display: block !important;
+    padding: 0 !important;
+    background: none !important;
+    backdrop-filter: none !important;
+  }
+  [role="dialog"] > div {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  [role="dialog"] .overflow-y-auto { overflow: visible !important; }
+}

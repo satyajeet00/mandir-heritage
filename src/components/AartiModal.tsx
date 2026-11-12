@@ -74,7 +74,7 @@ export default function AartiModal({
     >
       <div onClick={(e) => e.stopPropagation()} className="bg-parchment rounded-none sm:rounded-3xl sm:max-w-2xl w-full h-dvh sm:h-auto overflow-hidden shadow-2xl border-0 sm:border-2 border-amber-500/40 flex flex-col sm:max-h-[90vh]">
         {/* Modal Header */}
-        <div className="shimmer-gold text-white p-4 sm:p-5 flex items-center justify-between border-b border-amber-500/30 shrink-0">
+        <div className="print:hidden shimmer-gold text-white p-4 sm:p-5 flex items-center justify-between border-b border-amber-500/30 shrink-0">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-400 flex items-center justify-center text-amber-300 font-serif font-bold text-lg">
               ॐ
@@ -115,7 +115,7 @@ export default function AartiModal({
         </div>
 
         {/* Tab Switcher & Font Controls */}
-        <div className="bg-amber-100/70 border-b border-amber-900/10 p-2 sm:p-3 sm:px-5 flex flex-wrap items-center justify-between gap-2 sm:gap-3 shrink-0">
+        <div className="print:hidden bg-amber-100/70 border-b border-amber-900/10 p-2 sm:p-3 sm:px-5 flex flex-wrap items-center justify-between gap-2 sm:gap-3 shrink-0">
           {/* Aarti Selection Tabs */}
           <div className="flex flex-wrap items-center gap-1.5 bg-white/70 p-1 rounded-xl border border-amber-900/10 w-full sm:w-auto">
             {aartis.map((aarti) => (
@@ -170,7 +170,7 @@ export default function AartiModal({
               </div>
               <button
                 onClick={handleBellRing}
-                className="text-sm text-saffron-700 hover:text-saffron-800 flex items-center gap-1 min-h-11 px-2 font-semibold"
+                className="print:hidden text-sm text-saffron-700 hover:text-saffron-800 flex items-center gap-1 min-h-11 px-2 font-semibold"
               >
                 <Volume2 className="w-3.5 h-3.5" />
                 <span>नाद</span>
@@ -178,7 +178,7 @@ export default function AartiModal({
             </div>
 
             <div
-              className={`font-serif leading-loose text-center py-2 space-y-1 transition-all ${fontSizeClass}`}
+              className={`font-serif leading-loose text-center py-2 space-y-1 transition-all print:text-sm print:leading-normal ${fontSizeClass}`}
             >
               {currentAarti?.lyrics.map((line, idx) => (
                 <div
@@ -199,7 +199,7 @@ export default function AartiModal({
         </div>
 
         {/* Modal Footer */}
-        <div className="p-3 sm:p-4 bg-white border-t border-amber-900/10 flex items-center justify-between shrink-0 px-5">
+        <div className="print:hidden p-3 sm:p-4 bg-white border-t border-amber-900/10 flex items-center justify-between shrink-0 px-5">
           <span className="text-sm text-gray-600">
             {mandirContent.ui.dailyEveningAartiHaripath[currentLang]}
           </span>

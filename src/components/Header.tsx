@@ -53,7 +53,7 @@ export default function Header({
   return (
     <>
       {/* Top Notice Ticker & Quick Controls */}
-      <div className="bg-gradient-to-r from-saffron-800 via-saffron-700 to-saffron-800 text-white text-sm py-2 sm:py-1.5 px-4 shadow-xs border-b border-amber-500/20">
+      <div className="site-notice print:hidden bg-gradient-to-r from-saffron-800 via-saffron-700 to-saffron-800 text-white text-sm py-2 sm:py-1.5 px-4 shadow-xs border-b border-amber-500/20">
         <div className="max-w-7xl mx-auto flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
           <div className="flex items-start sm:items-center gap-2 sm:truncate">
             <span className="bg-maroon-900 text-amber-300 px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider shrink-0 shadow-xs mt-0.5 sm:mt-0">
@@ -94,7 +94,7 @@ export default function Header({
       </div>
 
       {/* Main Sticky Header */}
-      <header className="bg-parchment/95 backdrop-blur-md border-b border-amber-900/15 sticky top-0 z-40 transition-colors">
+      <header className="print:hidden bg-parchment/95 backdrop-blur-md border-b border-amber-900/15 sticky top-0 z-40 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 sm:py-3.5 flex items-center justify-between gap-2">
           {/* Logo / Deity Badge & Temple Title */}
           <div className="flex items-center gap-3 min-w-0">

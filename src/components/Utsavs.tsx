@@ -21,7 +21,7 @@ export default function Utsavs({ currentLang = "mr" }: UtsavsProps) {
   const { utsavs, visitorGuide, temple } = mandirContent;
 
   return (
-    <section id="utsavs" className="scroll-mt-24 py-16 bg-amber-50/70 border-t border-amber-900/10">
+    <section id="utsavs" className="print:hidden scroll-mt-24 py-16 bg-amber-50/70 border-t border-amber-900/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-start">
         {/* Left Column: Upcoming Festivals (Utsavs List) */}
         <div className="lg:col-span-7 space-y-4">

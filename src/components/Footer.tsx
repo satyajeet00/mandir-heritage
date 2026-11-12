@@ -39,7 +39,7 @@ export default function Footer({ currentLang, onOpenAarti }: FooterProps) {
   };
 
   return (
-    <footer className="relative bg-maroon-950 text-amber-100/80 pt-16 pb-8 lg:pt-20 lg:pb-10 px-4 sm:px-6">
+    <footer className="print:hidden relative bg-maroon-950 text-amber-100/80 pt-16 pb-8 lg:pt-20 lg:pb-10 px-4 sm:px-6">
       {/* F1: gold rule with a centred OM medallion overlapping the top edge */}
       <div
         aria-hidden

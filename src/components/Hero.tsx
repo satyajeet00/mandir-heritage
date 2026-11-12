@@ -16,7 +16,7 @@ export default function Hero({ currentLang }: HeroProps) {
   const paduka = mandirContent.gallery.find((g) => g.id === "gallery-paduka")!;
 
   return (
-    <section className="relative overflow-hidden text-white border-b border-amber-900/30 min-h-[85svh] flex items-center bg-maroon-950">
+    <section className="print:hidden relative overflow-hidden text-white border-b border-amber-900/30 min-h-[85svh] flex items-center bg-maroon-950">
       {/* Drone photo background: full strength, slow pan, light overlay so the river and temple stay visible */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <Image
