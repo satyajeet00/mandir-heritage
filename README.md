@@ -31,7 +31,7 @@ The repo currently holds **dummy** donation, contact and visit data so the desig
 
 1. `src/data/mandirContent.json` → `dengi` (UPI ID, bank, account no., IFSC, PTR no., WhatsApp), `temple.phone`/`email`, and the `visitorGuide.plan` text (remove "(sample info)" and the `XX` distances).
 2. Regenerate the QR: `node scripts/make-qr.mjs`, then scan it with a real UPI app and confirm the payee name.
-3. Site URL (used for metadata, sitemap, robots, JSON-LD): on Vercel it defaults to the project's production domain (`VERCEL_PROJECT_PRODUCTION_URL`). Set `NEXT_PUBLIC_SITE_URL` only to override it.
+3. Site URL (used for metadata, sitemap, robots, JSON-LD): on Vercel it defaults to the project's custom domain, or `rammal.vercel.app` until one is added (see `src/data/site.ts`). Set `NEXT_PUBLIC_SITE_URL` only to override it.
 4. Replace `public/images/drone-shot-pravara.jpg` with a wide landscape aerial photo, then `node scripts/make-og.mjs` to refresh the share image.
 5. Opening hours are 5:00 AM – 9:00 PM: keep `hero.liveStatus`, `hero.deityCard.hours` and the JSON-LD in `src/app/layout.tsx` in sync if they change.
 
