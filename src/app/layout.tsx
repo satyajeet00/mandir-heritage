@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Noto_Serif,
   Plus_Jakarta_Sans,
@@ -63,6 +63,12 @@ export const metadata: Metadata = {
     siteName: "प्रतिअयोध्या श्री क्षेत्र राममाळ",
   },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
+};
+
+// maroon browser bar on phones (matches the manifest); viewport-fit lets the bottom bar respect the iPhone home indicator
+export const viewport: Viewport = {
+  themeColor: "#4a0d0d",
+  viewportFit: "cover",
 };
 
 const jsonLd = {
