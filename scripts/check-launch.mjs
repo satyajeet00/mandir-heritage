@@ -13,7 +13,8 @@ const markers = [
 ];
 
 const problems = markers.filter(([re]) => re.test(raw)).map(([, why]) => `content: ${why}`);
-if (!process.env.NEXT_PUBLIC_SITE_URL) problems.push("env: NEXT_PUBLIC_SITE_URL is not set");
+if (!process.env.NEXT_PUBLIC_SITE_URL && !process.env.VERCEL_PROJECT_PRODUCTION_URL)
+  problems.push("env: NEXT_PUBLIC_SITE_URL is not set (on Vercel, VERCEL_PROJECT_PRODUCTION_URL is used automatically)");
 
 if (problems.length) {
   console.error("Not ready to launch:\n - " + problems.join("\n - "));
