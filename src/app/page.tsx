@@ -60,7 +60,7 @@ export default function Home() {
         <section id="aarti-sangrah" className="print:hidden scroll-mt-24 py-12 lg:py-16 max-w-7xl mx-auto px-4 sm:px-6">
           <div className="bg-gradient-to-r from-maroon-900 via-maroon-800 to-maroon-950 rounded-3xl p-6 sm:p-10 text-white border border-amber-500/30 shadow-xl grid lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-3">
-              <span className="text-xs font-bold uppercase tracking-widest text-amber-300">
+              <span className="text-sm sm:text-xs font-bold uppercase tracking-widest text-amber-300">
                 {aartiCallout.badge[currentLang]}
               </span>
               <h3 className="font-serif text-2xl sm:text-3xl font-bold text-amber-50">
@@ -80,7 +80,7 @@ export default function Home() {
               </button>
               <button
                 onClick={() => playTempleBell()}
-                className="w-full py-2.5 px-5 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 border border-amber-400/30 font-semibold text-sm transition flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full min-h-11 py-2.5 px-5 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 border border-amber-400/30 font-semibold text-sm transition flex items-center justify-center gap-2 cursor-pointer"
               >
                 <BellRing className="w-4 h-4 text-amber-300" />
                 <span>{aartiCallout.btnBell[currentLang]}</span>

@@ -103,7 +103,7 @@ export default function Header({
             </div>
             <div className="min-w-0 flex flex-col-reverse sm:flex-col">
               <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="text-xs sm:text-xs font-bold uppercase tracking-wider text-saffron-700">
+                <span className="text-sm sm:text-xs font-bold uppercase tracking-wider text-saffron-700">
                   {mandirContent.temple.subName[currentLang]}
                 </span>
                 <span className="hidden sm:inline text-amber-500 text-sm">•</span>
@@ -176,7 +176,7 @@ export default function Header({
               <button
                 onClick={onOpenAarti}
                 aria-label={navLabels.btnAarti}
-                className="bg-maroon-900 hover:bg-maroon-800 text-amber-200 border border-amber-500/40 font-semibold text-sm px-3 sm:px-4 py-2.5 rounded-xl shadow-xs transition flex items-center gap-1.5 cursor-pointer"
+                className="bg-maroon-900 hover:bg-maroon-800 text-amber-200 border border-amber-500/40 font-semibold text-sm min-h-11 px-3 sm:px-4 py-2.5 rounded-xl shadow-xs transition flex items-center gap-1.5 cursor-pointer"
               >
                 <BookOpen className="w-5 h-5 sm:w-4 sm:h-4 text-amber-400" />
                 <span className="hidden sm:inline">{navLabels.btnAarti}</span>
@@ -200,49 +200,49 @@ export default function Header({
             <a
               href="#darshan"
               onClick={() => setMobileMenuOpen(false)}
-              className="block py-2 px-3 rounded-lg hover:bg-amber-100/60"
+              className="block py-3 px-3 rounded-lg hover:bg-amber-100/60"
             >
               {navLabels.darshan}
             </a>
             <a
               href="#history"
               onClick={() => setMobileMenuOpen(false)}
-              className="block py-2 px-3 rounded-lg hover:bg-amber-100/60"
+              className="block py-3 px-3 rounded-lg hover:bg-amber-100/60"
             >
               {navLabels.history}
             </a>
             <a
               href="#architecture"
               onClick={() => setMobileMenuOpen(false)}
-              className="block py-2 px-3 rounded-lg hover:bg-amber-100/60"
+              className="block py-3 px-3 rounded-lg hover:bg-amber-100/60"
             >
               {navLabels.architecture}
             </a>
             <a
               href="#gallery"
               onClick={() => setMobileMenuOpen(false)}
-              className="block py-2 px-3 rounded-lg hover:bg-amber-100/60"
+              className="block py-3 px-3 rounded-lg hover:bg-amber-100/60"
             >
               {navLabels.gallery}
             </a>
             <a
               href="#dengi"
               onClick={() => setMobileMenuOpen(false)}
-              className="block py-2 px-3 rounded-lg hover:bg-amber-100/60 text-saffron-700 font-bold"
+              className="block py-3 px-3 rounded-lg hover:bg-amber-100/60 text-saffron-700 font-bold"
             >
               {navLabels.dengi}
             </a>
             <a
               href="#utsavs"
               onClick={() => setMobileMenuOpen(false)}
-              className="block py-2 px-3 rounded-lg hover:bg-amber-100/60"
+              className="block py-3 px-3 rounded-lg hover:bg-amber-100/60"
             >
               {navLabels.utsavs}
             </a>
             <a
               href="#visit"
               onClick={() => setMobileMenuOpen(false)}
-              className="block py-2 px-3 rounded-lg hover:bg-amber-100/60"
+              className="block py-3 px-3 rounded-lg hover:bg-amber-100/60"
             >
               {navLabels.visit}
             </a>

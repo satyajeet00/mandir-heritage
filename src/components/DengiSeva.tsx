@@ -177,7 +177,7 @@ export default function DengiSeva({ currentLang = "mr" }: DengiSevaProps) {
             className="order-first lg:order-none lg:col-span-5 bg-white rounded-2xl p-6 sm:p-7 border-2 border-amber-500/30 shadow-lg space-y-6 scroll-mt-24"
           >
             <div className="text-center space-y-1.5 border-b border-amber-900/10 pb-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-saffron-700 block">
+              <span className="text-sm sm:text-xs font-bold uppercase tracking-wider text-saffron-700 block">
                 {mandirContent.ui.officialTrustLedger[currentLang]}
               </span>
               <h3 className="font-serif text-2xl font-bold text-maroon-900">
@@ -220,7 +220,7 @@ export default function DengiSeva({ currentLang = "mr" }: DengiSevaProps) {
                 <button
                   type="button"
                   onClick={() => handleCopy(dengi.qrCode.upiId, "upiId")}
-                  className={`w-full py-2.5 px-3 rounded-xl border text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer ${
+                  className={`w-full min-h-11 py-2.5 px-3 rounded-xl border text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer ${
                     copiedKey === "upiId"
                       ? "bg-emerald-600 text-white border-emerald-600 shadow-xs"
                       : "bg-white text-maroon-900 border-amber-400/50 hover:bg-amber-100/50"
@@ -245,7 +245,7 @@ export default function DengiSeva({ currentLang = "mr" }: DengiSevaProps) {
                   href={`upi://pay?pa=${dengi.qrCode.upiId}&pn=${encodeURIComponent(
                     dengi.qrCode.qrPayeeName
                   )}&cu=INR`}
-                  className="sm:hidden w-full py-2.5 px-3 rounded-xl bg-saffron-700 hover:bg-saffron-800 text-white text-sm font-bold text-center flex items-center justify-center gap-1.5 shadow-xs transition"
+                  className="sm:hidden w-full min-h-12 py-3 px-3 rounded-xl bg-saffron-700 hover:bg-saffron-800 text-white text-base font-bold text-center flex items-center justify-center gap-1.5 shadow-xs transition"
                 >
                   <Smartphone className="w-4 h-4" />
                   <span>{mandirContent.ui.payViaMobileUpi[currentLang]}</span>
@@ -263,10 +263,10 @@ export default function DengiSeva({ currentLang = "mr" }: DengiSevaProps) {
               {/* Trust Legal Name */}
               <div className="p-2.5 rounded-xl bg-amber-50/60 border border-amber-900/10 flex items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <span className="text-xs uppercase font-bold text-gray-600 block">
+                  <span className="text-sm sm:text-xs uppercase font-bold text-gray-600 block">
                     {mandirContent.ui.accountLegalName[currentLang]}
                   </span>
-                  <span className="font-semibold text-maroon-900 truncate block text-sm">
+                  <span className="font-semibold text-maroon-900 break-words block text-sm leading-snug">
                     {dengi.bankDetails.trustName[currentLang]}
                   </span>
                 </div>
@@ -283,10 +283,10 @@ export default function DengiSeva({ currentLang = "mr" }: DengiSevaProps) {
               {/* Bank Name & Branch */}
               <div className="p-2.5 rounded-xl bg-amber-50/60 border border-amber-900/10 flex items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <span className="text-xs uppercase font-bold text-gray-600 block">
+                  <span className="text-sm sm:text-xs uppercase font-bold text-gray-600 block">
                     {mandirContent.ui.bankBranch[currentLang]}
                   </span>
-                  <span className="font-semibold text-maroon-900 truncate block text-sm">
+                  <span className="font-semibold text-maroon-900 break-words block text-sm leading-snug">
                     {dengi.bankDetails.bankName} • {dengi.bankDetails.branch}
                   </span>
                 </div>
@@ -303,10 +303,10 @@ export default function DengiSeva({ currentLang = "mr" }: DengiSevaProps) {
               {/* Account Number */}
               <div className="p-2.5 rounded-xl bg-amber-50/60 border border-amber-900/10 flex items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <span className="text-xs uppercase font-bold text-gray-600 block">
+                  <span className="text-sm sm:text-xs uppercase font-bold text-gray-600 block">
                     {mandirContent.ui.accountNumber[currentLang]}
                   </span>
-                  <span className="font-mono font-bold text-maroon-900 text-xs tracking-wider">
+                  <span className="font-mono font-bold text-maroon-900 text-sm sm:text-xs tracking-wider">
                     {dengi.bankDetails.accountNumber}
                   </span>
                 </div>
@@ -323,10 +323,10 @@ export default function DengiSeva({ currentLang = "mr" }: DengiSevaProps) {
               {/* IFSC Code */}
               <div className="p-2.5 rounded-xl bg-amber-50/60 border border-amber-900/10 flex items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <span className="text-xs uppercase font-bold text-gray-600 block">
+                  <span className="text-sm sm:text-xs uppercase font-bold text-gray-600 block">
                     {mandirContent.ui.ifscCode[currentLang]}
                   </span>
-                  <span className="font-mono font-bold text-maroon-900 text-xs tracking-wider">
+                  <span className="font-mono font-bold text-maroon-900 text-sm sm:text-xs tracking-wider">
                     {dengi.bankDetails.ifscCode}
                   </span>
                 </div>

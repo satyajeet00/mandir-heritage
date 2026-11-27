@@ -47,7 +47,7 @@ export default function Architecture({
               )}
               <div className="space-y-1">
                 {/* tags are authored as "[LABEL]" in the content file; show the label only */}
-                <span className="text-xs font-bold uppercase tracking-wider text-amber-400/80 block">
+                <span className="text-sm sm:text-xs font-bold uppercase tracking-wider text-amber-400/80 block">
                   {feature.tag[currentLang].replace(/^\[|\]$/g, "")}
                 </span>
                 <h3 className="font-serif text-xl font-bold text-amber-100">

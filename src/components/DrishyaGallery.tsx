@@ -159,14 +159,14 @@ function VideoTile({
           </span>
         </button>
       )}
-      <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-maroon-950/85 text-amber-300 text-xs font-semibold pointer-events-none">
+      <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-maroon-950/85 text-amber-300 text-sm sm:text-xs font-semibold pointer-events-none">
         {tag}
       </span>
       <button
         type="button"
         onClick={onOpen}
         aria-label={openLabel}
-        className="absolute top-2 right-2 p-3 rounded-full bg-maroon-950/85 hover:bg-maroon-900 text-amber-300 cursor-pointer"
+        className="absolute top-2 right-2 w-11 h-11 flex items-center justify-center rounded-full bg-maroon-950/85 hover:bg-maroon-900 text-amber-300 cursor-pointer"
       >
         <Maximize2 className="w-4 h-4" />
       </button>
@@ -275,7 +275,7 @@ export default function DrishyaGallery({
                     setSelectedCategory(cat.key);
                     setActiveItemIndex(null);
                   }}
-                  className={`px-4 py-2.5 rounded-full text-sm font-semibold transition cursor-pointer ${
+                  className={`min-h-11 px-4 py-2.5 rounded-full text-sm font-semibold transition cursor-pointer ${
                     isActive
                       ? "bg-maroon-900 text-amber-300 shadow-xs"
                       : "bg-white text-maroon-900 border border-amber-900/15 hover:border-amber-400"
@@ -357,7 +357,7 @@ export default function DrishyaGallery({
             {/* Modal Header */}
             <div className="flex items-center justify-between gap-4 border-b border-amber-500/20 pb-3">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-amber-400 block">
+                <span className="text-sm sm:text-xs font-bold uppercase tracking-wider text-amber-400 block">
                   {activeItem.tag[currentLang]} • {activeItemIndex! + 1} / {filteredItems.length}
                 </span>
                 <h3 id="lightboxTitle" className="font-serif text-xl sm:text-2xl font-bold text-amber-100">

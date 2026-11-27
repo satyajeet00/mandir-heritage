@@ -19,7 +19,7 @@ const TONES = {
 export default function Badge({ children, tone = "light", caps = true, className = "" }: BadgeProps) {
   return (
     <span
-      className={`inline-block rounded-full px-3.5 py-1 text-xs font-bold ${
+      className={`inline-block rounded-full px-3.5 py-1 text-sm sm:text-xs font-bold ${
         caps ? "uppercase tracking-wider" : ""
       } ${TONES[tone]} ${className}`}
     >
