@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import QuickAccess from "@/components/QuickAccess";
 import Footer from "@/components/Footer";
+import MobileActionBar from "@/components/MobileActionBar";
 import SectionDivider from "@/components/SectionDivider";
 import History from "@/components/History";
 import Architecture from "@/components/Architecture";
@@ -26,7 +27,7 @@ export default function Home() {
   const { aartiCallout } = mandirContent;
 
   return (
-    <div className="paper-texture min-h-screen flex flex-col bg-parchment text-maroon-950">
+    <div className="paper-texture min-h-screen flex flex-col bg-parchment text-maroon-950 pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0 print:pb-0">
       {/* 1. Header (Panchang Ticker, Bell Chime & Pure Bilingual Switcher) */}
       <Header
         currentLang={currentLang}
@@ -97,6 +98,9 @@ export default function Home() {
 
       {/* Footer (Full Bilingual) */}
       <Footer currentLang={currentLang} onOpenAarti={() => setAartiModalOpen(true)} />
+
+      {/* Phone-only bottom bar: timings / directions / donation / aarti */}
+      <MobileActionBar currentLang={currentLang} onOpenAarti={() => setAartiModalOpen(true)} />
 
       {/* Digital Aarti Sangrah Modal */}
       <AartiModal
