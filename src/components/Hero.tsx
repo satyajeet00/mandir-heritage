@@ -32,9 +32,9 @@ export default function Hero({ currentLang }: HeroProps) {
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-maroon-950/80 to-transparent" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 lg:py-20 relative z-10 grid lg:grid-cols-12 gap-10 items-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-14 lg:py-20 relative z-10 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         {/* Left Column: Historical Introduction & Sacred Presence */}
-        <div className="lg:col-span-7 space-y-6">
+        <div className="lg:col-span-7 space-y-5 sm:space-y-6">
           {/* Status pill: timings • next aarti */}
           <div className="flex flex-wrap items-center gap-2.5">
             <div className="inline-flex items-center gap-2.5 bg-maroon-900/80 border border-amber-400/40 rounded-full px-4 py-1.5 text-sm text-amber-200 shadow-xs">
@@ -81,7 +81,7 @@ export default function Hero({ currentLang }: HeroProps) {
           </div>
 
           {/* Key Heritage Stats (Full Bilingual) */}
-          <div className="hero-stats grid grid-cols-3 gap-4 pt-6 border-t border-amber-400/20 max-w-lg">
+          <div className="hero-stats grid grid-cols-3 gap-4 pt-5 sm:pt-6 border-t border-amber-400/20 max-w-lg">
             {hero.stats.map((stat, idx) => (
               <div key={idx} className="space-y-1">
                 <div className="hero-stat-value font-serif text-2xl sm:text-3xl font-bold text-amber-300">
@@ -97,7 +97,7 @@ export default function Hero({ currentLang }: HeroProps) {
 
         {/* Right Column: Deity & Darshan Times Card (Full Bilingual) */}
         <div className="lg:col-span-5">
-          <div className="bg-maroon-950/90 border-2 border-amber-500/40 rounded-2xl p-5 sm:p-6 shadow-2xl relative space-y-4">
+          <div className="bg-maroon-950/90 border-2 border-amber-500/40 rounded-2xl p-4 sm:p-6 shadow-2xl relative space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
               <Badge tone="dark">
                 {hero.deityCard.badge[currentLang]}
@@ -108,8 +108,8 @@ export default function Hero({ currentLang }: HeroProps) {
             </div>
 
             {/* Deity Info Box */}
-            <div className="rounded-xl bg-gradient-to-b from-amber-900/40 to-maroon-950 border border-amber-500/30 p-6 text-center space-y-3">
-              <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden border-2 border-amber-400/60 shadow-inner">
+            <div className="rounded-xl bg-gradient-to-b from-amber-900/40 to-maroon-950 border border-amber-500/30 p-4 sm:p-6 text-center space-y-3">
+              <div className="relative aspect-[16/10] sm:aspect-[4/3] w-full rounded-xl overflow-hidden border-2 border-amber-400/60 shadow-inner">
                 <Image
                   src={paduka.src}
                   alt={paduka.alt[currentLang]}
