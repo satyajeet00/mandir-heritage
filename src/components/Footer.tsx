@@ -66,6 +66,7 @@ export default function Footer({ currentLang, onOpenAarti }: FooterProps) {
               {temple.name[currentLang]}
             </p>
             <p className="text-base font-semibold text-amber-300/90">{temple.subName[currentLang]}</p>
+            <p className="text-base text-amber-300/80">{temple.trustTag[currentLang]}</p>
             <p className="text-base text-amber-200/75">{temple.address[currentLang]}</p>
             <a
               href={temple.googleMapsUrl}
@@ -99,7 +100,7 @@ export default function Footer({ currentLang, onOpenAarti }: FooterProps) {
 
           <div className="space-y-3">
             <h2 className="font-serif text-lg font-bold text-amber-100">
-              {ui.footerLinksTitle[currentLang]}
+              {ui.quickLinks[currentLang]}
             </h2>
             <ul className="grid grid-cols-2 gap-x-6">
               {NAV_ORDER.map((id) => (
