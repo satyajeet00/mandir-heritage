@@ -19,7 +19,7 @@ export default function MobileActionBar({ currentLang, onOpenAarti }: MobileActi
     { href: "#darshan", label: ui.footerDarshanTitle[currentLang], Icon: Clock },
     { href: "#visit", label: i18n.navVisit, Icon: MapPin },
     { href: "#dengi", label: ui.donationSeva[currentLang], Icon: HeartHandshake },
-    { label: i18n.btnAarti, Icon: BookOpen, onClick: onOpenAarti },
+    { label: ui.barAarti[currentLang], Icon: BookOpen, onClick: onOpenAarti },
   ];
 
   const itemClass =
