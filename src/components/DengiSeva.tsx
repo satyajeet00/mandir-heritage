@@ -86,7 +86,7 @@ export default function DengiSeva({ currentLang = "mr" }: DengiSevaProps) {
           </p>
         </div>
 
-        {/* 2-Column Layout: Seva Offerings (Left) & QR/Bank Ledger (Right) */}
+        {/* 2-Column Layout: Seva Offerings (Left) & QR/Bank Ledger (Right). On phones the payment box comes first. */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Seva Offerings & WhatsApp Receipt Box */}
           <div className="lg:col-span-7 space-y-5">
@@ -156,7 +156,7 @@ export default function DengiSeva({ currentLang = "mr" }: DengiSevaProps) {
           </div>
 
           {!verified && (
-            <div className="lg:col-span-5 bg-white rounded-2xl p-6 sm:p-7 border-2 border-amber-500/30 shadow-lg text-center space-y-3">
+            <div className="order-first lg:order-none lg:col-span-5 bg-white rounded-2xl p-6 sm:p-7 border-2 border-amber-500/30 shadow-lg text-center space-y-3">
               <span className="text-sm font-bold text-saffron-700 block">
                 {mandirContent.ui.officialTrustLedger[currentLang]}
               </span>
@@ -174,7 +174,7 @@ export default function DengiSeva({ currentLang = "mr" }: DengiSevaProps) {
           {/* Right Column: High-Trust Danpatti Box (QR Code & Bank Ledger) */}
           <div
             id="dengi-box"
-            className="lg:col-span-5 bg-white rounded-2xl p-6 sm:p-7 border-2 border-amber-500/30 shadow-lg space-y-6 scroll-mt-24"
+            className="order-first lg:order-none lg:col-span-5 bg-white rounded-2xl p-6 sm:p-7 border-2 border-amber-500/30 shadow-lg space-y-6 scroll-mt-24"
           >
             <div className="text-center space-y-1.5 border-b border-amber-900/10 pb-4">
               <span className="text-xs font-bold uppercase tracking-wider text-saffron-700 block">
