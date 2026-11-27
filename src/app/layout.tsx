@@ -5,6 +5,7 @@ import {
   Noto_Sans_Devanagari,
   Noto_Serif_Devanagari,
 } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { SITE_URL } from "@/data/site";
 import { isRealPhone } from "@/utils/phone";
@@ -114,6 +115,8 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        {/* Vercel Web Analytics: cookie-less page views; no-op in development */}
+        <Analytics />
       </body>
     </html>
   );
